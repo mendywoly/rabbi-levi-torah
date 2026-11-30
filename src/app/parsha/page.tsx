@@ -38,7 +38,7 @@ export default function ParshaIndex() {
         {BOOKS.map((book) => {
           const parshas = getParshasByBook(book.name);
           return (
-            <div key={book.name} className="mb-10">
+            <div key={book.name} id={book.englishName.toLowerCase()} className="mb-10 scroll-mt-24">
               <h2 className="mb-4 flex items-center gap-2 border-b border-border pb-2 text-xl font-bold text-primary">
                 <span className="text-accent">{book.hebrew}</span>
                 <span>

@@ -1,18 +1,23 @@
 @import "tailwindcss";
 
+/* Green + mint + paper, matching TorahRecordings.com */
 @theme inline {
-  --color-background: #faf9f6;
-  --color-foreground: #1a1a2e;
-  --color-primary: #2c3e6b;
-  --color-primary-light: #3d5a99;
-  --color-accent: #c9a84c;
-  --color-accent-light: #e0c778;
+  --color-background: #f6f5f1;
+  --color-foreground: #10201b;
+  --color-primary: #0e4d3f;
+  --color-primary-light: #1d6b58;
+  --color-primary-dark: #0b3e33;
+  --color-accent: #1d6b58;
+  --color-accent-light: #bfe3cf;
+  --color-mint: #bfe3cf;
+  --color-mint-soft: #e5f2eb;
+  --color-paper: #f3f1ec;
   --color-surface: #ffffff;
-  --color-surface-hover: #f5f3ee;
-  --color-border: #e5e2d9;
-  --color-muted: #6b7280;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-hover: #f3f1ec;
+  --color-border: #e6e2da;
+  --color-muted: #55605b;
+  --font-sans: var(--font-manrope);
+  --font-hebrew: var(--font-frank-ruhl);
 }
 
 body {
@@ -21,7 +26,26 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Warm scrollbar */
+.font-hebrew {
+  font-family: var(--font-hebrew), "Times New Roman", serif;
+}
+
+/* Faint sefer letters behind the hero (same idea as TorahRecordings.com) */
+.sefer-letters {
+  position: absolute;
+  inset: -4% -2%;
+  pointer-events: none;
+  font-family: var(--font-hebrew), serif;
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.55;
+  color: #ffffff;
+  opacity: 0.05;
+  text-align: justify;
+  overflow: hidden;
+  user-select: none;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }

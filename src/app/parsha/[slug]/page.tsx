@@ -4,6 +4,7 @@ import { getAllPlaylists, getPlaylistBySlug, slugify } from "@/lib/data";
 import { getParshaByName } from "@/lib/parsha";
 import { getCurrentParshaName } from "@/lib/currentParsha";
 import { VideoListItem } from "@/components/VideoCard";
+import { parshaClassTitle } from "@/lib/titles";
 
 // Re-render hourly so the current parsha rolls over without a redeploy.
 export const revalidate = 3600;
@@ -88,7 +89,7 @@ export default async function ParshaPage({
                 {i + 1}
               </span>
               <div className="flex-1">
-                <VideoListItem video={video} />
+                <VideoListItem video={video} label={parshaClassTitle(video.title)} />
               </div>
             </div>
           ))}

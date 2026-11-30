@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Manrope, Frank_Ruhl_Libre } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { getMenuColumns } from "@/lib/subjects";
+import { getCurrentParsha } from "@/lib/currentParsha";
+import { getPlaylistByName, getTotalVideoCount, slugify } from "@/lib/data";
 import { Footer } from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
+
+const frankRuhl = Frank_Ruhl_Libre({
+  variable: "--font-frank-ruhl",
+  subsets: ["hebrew", "latin"],
+  weight: ["500", "700"],
+});
+
+// Re-render hourly so "This week" in the menu rolls over without a redeploy.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Rabbi Levi Wolosow",
@@ -35,10 +47,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const parsha = getCurrentParsha();
+  const playlist = parsha ? getPlaylistByName(parsha.name) : undefined;
+  const thisWeek =
+    parsha && playlist
+      ? { name: parsha.name, count: playlist.videos.length, href: `/parsha/${slugify(parsha.name)}` }
+      : null;
+
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} antialiased`}>
-        <Header />
+      <body className={`${manrope.variable} ${frankRuhl.variable} antialiased`}>
+        <Header
+          columns={getMenuColumns()}
+          totalClasses={getTotalVideoCount()}
+          thisWeek={thisWeek}
+        />
         <main className="min-h-screen">{children}</main>
         <Footer />
         <Analytics />

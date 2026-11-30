@@ -33,7 +33,7 @@ export function VideoCard({ video }: { video: Video }) {
   );
 }
 
-export function VideoListItem({ video }: { video: Video }) {
+export function VideoListItem({ video, label }: { video: Video; label?: string }) {
   return (
     <a
       href={video.url}
@@ -48,7 +48,7 @@ export function VideoListItem({ video }: { video: Video }) {
       </div>
       <div className="min-w-0 flex-1">
         <h3 className="truncate text-sm font-medium text-foreground group-hover:text-primary">
-          {video.title}
+          {label ?? video.title}
         </h3>
       </div>
       {video.duration > 0 && (
