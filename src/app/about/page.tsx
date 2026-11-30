@@ -16,7 +16,7 @@ export default function AboutPage() {
       <div className="mx-auto max-w-3xl">
         <h1 className="mb-2 text-3xl font-bold text-primary">
           About Rabbi Levi Yitzchok Wolosow{" "}
-          <span className="text-accent">z&quot;l</span>
+          <span className="text-accent">z”l</span>
         </h1>
         <p className="mb-8 text-sm text-muted">
           1981 — 5 Shevat 5785 (February 3, 2025)
